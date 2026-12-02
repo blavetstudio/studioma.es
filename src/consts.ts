@@ -10,7 +10,7 @@ export const SITE = {
     src: '/og-image.jpg',
     width: 1200,
     height: 630,
-    alt: 'The MA logo beside a still of fine white threads forming loose loops on a soft grey surface.',
+    alt: 'The MA logo in white over a blurred photograph of a red-brick building with white sash windows.',
   },
   instagram: {
     handle: 'ma____studio_',

@@ -33,7 +33,7 @@ import heroStill from '../assets/hero-still.png';
     gap: 3.5rem;
     min-height: 100svh;
     padding: var(--gutter);
-    padding-block-end: calc(var(--gutter) - 0.5625rem); /* 71px on desktop */
+    padding-block-end: calc(var(--gutter) - 0.5625em); /* 71px on desktop */
   }
 
   .hero {
@@ -42,9 +42,19 @@ import heroStill from '../assets/hero-still.png';
   }
 
   .hero__media {
-    width: 20.625rem; /* 330px */
+    width: 20.625em; /* 330px */
     max-width: 100%;
     aspect-ratio: 3 / 4;
+  }
+
+  @media (width < 48rem) {
+    .page {
+      padding-block-end: 2.5rem;
+    }
+
+    .hero__media {
+      width: 20.625rem; /* Keep 330px: the mobile text scale shouldn't shrink it. */
+    }
   }
 
   .hero__media :global(img) {
@@ -57,8 +67,10 @@ import heroStill from '../assets/hero-still.png';
   /*
    * Desktop: header, image and footer share one viewport-sized cell, so the
    * image sits in the exact centre of the screen as in the design.
+   * Below 48rem of height there is no room for that, so it falls back to
+   * the stacked flow and the page scrolls.
    */
-  @media (min-width: 48rem) and (min-height: 46rem) {
+  @media (min-width: 48rem) and (min-height: 48rem) {
     .page {
       grid-template-areas: 'stack';
       gap: 0;

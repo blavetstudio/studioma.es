@@ -37,7 +37,7 @@ import { SITE } from '../consts';
   .launch,
   .social {
     align-self: start;
-    margin-block-start: 2.5625rem; /* 41px: mark height + gap */
+    margin-block-start: 2.2557em; /* 36px: mark height (23.09px) + gap (13px) */
   }
 
   .social {
@@ -48,10 +48,15 @@ import { SITE } from '../consts';
     justify-self: end;
     display: grid;
     justify-items: center;
-    row-gap: 0.8125rem; /* 13px */
-    width: 18.5625rem; /* 297px */
+    row-gap: 0.8125em; /* 13px */
+    width: 18.5625em; /* 297px */
     max-width: 100%;
     text-align: center;
+  }
+
+  .signature :global(img) {
+    width: 7.5em; /* 120px (design: 144px) */
+    height: auto;
   }
 
   @media (max-width: 47.99rem) {
@@ -69,7 +74,6 @@ import { SITE } from '../consts';
     .signature {
       justify-self: center;
       order: -1;
-      margin-block-end: 1rem;
     }
   }
 </style>

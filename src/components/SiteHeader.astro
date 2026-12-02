@@ -27,9 +27,9 @@ import { SITE } from '../consts';
 <style>
   .site-header {
     /* Staggered indents from the design, relative to the page gutter. */
-    --indent-logo: 1.9375rem; /* 31px */
-    --indent-lead: 4.75rem; /* 76px */
-    --indent-sub: 9.3125rem; /* 149px */
+    --indent-logo: 1.9375em; /* 31px */
+    --indent-lead: 4.75em; /* 76px */
+    --indent-sub: 9.3125em; /* 149px */
 
     display: grid;
     justify-items: start;
@@ -40,9 +40,14 @@ import { SITE } from '../consts';
     line-height: 0;
   }
 
+  .logo :global(img) {
+    width: 12.5em; /* 200px (design: 237.85px) */
+    height: auto;
+  }
+
   .intro {
-    max-width: 48rem;
-    margin-block-start: 0.6875rem; /* 159 - 148.7 ≈ 11px */
+    max-width: 48em;
+    margin-block-start: 0.6875em; /* 159 - 148.7 ≈ 11px */
   }
 
   .intro__lead {
@@ -54,17 +59,29 @@ import { SITE } from '../consts';
   }
 
   .availability {
-    margin-block-start: 1.375rem; /* 22px */
+    margin-block-start: 1.375em; /* 22px */
   }
 
   @media (max-width: 47.99rem) {
     .site-header {
       --indent-logo: 0;
       --indent-lead: 0;
-      --indent-sub: 2rem;
+      --indent-sub: 2em;
+    }
+
+    .logo {
+      margin-block-end: 0.6em; /* 9px */
+    }
+
+    .logo :global(img) {
+      width: 10em; /* 150px at 15px text */
     }
 
     .intro__sub {
+      margin-block-start: 0.75em;
+    }
+
+    .availability {
       margin-block-start: 0.75rem;
     }
   }

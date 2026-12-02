@@ -15,14 +15,44 @@
   --color-ink: rgb(92 64 52 / 0.9);
   --color-ink-solid: #5c4034;
 
+  /*
+   * Global scale for type, logo and image. Component sizes are set in `em`,
+   * so they all follow --text-base and keep the design's proportions.
+   */
+  --scale: 1;
+
   --font-mono: 'Simplon Mono', ui-monospace, 'SF Mono', 'Menlo', 'Consolas', monospace;
-  --text-base: 1rem;
+  --text-base: calc(1rem * var(--scale));
   --tracking: -0.02em;
 
   /* Page gutter: 20px on small screens, 80px on the 1728px design. */
   --gutter: clamp(1.25rem, 4.63vw, 5rem);
 
   color-scheme: light;
+}
+
+/*
+ * Short desktop screens: shrink everything so the centred image never
+ * overlaps the header text. At full size that needs ~1080px of height.
+ */
+@media (width >= 48rem) and (height < 67.5rem) {
+  :root {
+    --scale: 0.9;
+    --gutter: clamp(1.25rem, 2.78vw, 3rem);
+  }
+}
+
+@media (width >= 48rem) and (height < 51.25rem) {
+  :root {
+    --scale: 0.75; /* 12px text */
+  }
+}
+
+/* Mobile: 15px text. */
+@media (width < 48rem) {
+  :root {
+    --scale: 0.9375;
+  }
 }
 
 *,
@@ -55,6 +85,11 @@ h1,
 p,
 figure {
   margin: 0;
+}
+
+h1 {
+  font-size: inherit;
+  font-weight: inherit;
 }
 
 img,
