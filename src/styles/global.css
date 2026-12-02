@@ -48,6 +48,13 @@
   }
 }
 
+/* Very short desktop windows: tighter page margins to leave room for the image. */
+@media (width >= 48rem) and (height < 40rem) {
+  :root {
+    --gutter: clamp(1.25rem, 4svh, 2rem);
+  }
+}
+
 /* Mobile: 15px text. */
 @media (width < 48rem) {
   :root {

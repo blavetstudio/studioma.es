@@ -65,10 +65,37 @@ import heroStill from '../assets/hero-still.png';
   }
 
   /*
+   * Short desktop screens: header, image and footer stack in three rows that
+   * fill exactly one viewport. The image takes whatever height is left
+   * between header and footer (never more than its design size), so the
+   * page never scrolls vertically.
+   */
+  @media (width >= 48rem) and (height < 48rem) {
+    .page {
+      grid-template-rows: auto minmax(0, 1fr) auto;
+      gap: clamp(1rem, 4svh, 2rem);
+      height: 100svh;
+      min-height: 0;
+    }
+
+    /* Flex gives the figure a definite height to resolve `height: 100%` against. */
+    .hero {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 0;
+    }
+
+    .hero__media {
+      width: auto;
+      height: 100%;
+      max-height: 27.5em; /* 440px: design size at full scale */
+    }
+  }
+
+  /*
    * Desktop: header, image and footer share one viewport-sized cell, so the
    * image sits in the exact centre of the screen as in the design.
-   * Below 48rem of height there is no room for that, so it falls back to
-   * the stacked flow and the page scrolls.
    */
   @media (min-width: 48rem) and (min-height: 48rem) {
     .page {
