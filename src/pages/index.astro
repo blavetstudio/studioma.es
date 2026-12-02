@@ -1,0 +1,84 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import heroStill from '../assets/hero-still.png';
+---
+
+<BaseLayout>
+  <div class="page">
+    <SiteHeader />
+
+    <main class="hero">
+      <figure class="hero__media">
+        <Image
+          src={heroStill}
+          alt="Fine white threads forming loose, overlapping loops on a soft grey surface."
+          width={330}
+          height={440}
+          densities={[1, 2]}
+          priority
+        />
+      </figure>
+    </main>
+
+    <SiteFooter />
+  </div>
+</BaseLayout>
+
+<style>
+  .page {
+    display: grid;
+    gap: 3.5rem;
+    min-height: 100svh;
+    padding: var(--gutter);
+    padding-block-end: calc(var(--gutter) - 0.5625rem); /* 71px on desktop */
+  }
+
+  .hero {
+    display: grid;
+    place-items: center;
+  }
+
+  .hero__media {
+    width: 20.625rem; /* 330px */
+    max-width: 100%;
+    aspect-ratio: 3 / 4;
+  }
+
+  .hero__media :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: bottom;
+  }
+
+  /*
+   * Desktop: header, image and footer share one viewport-sized cell, so the
+   * image sits in the exact centre of the screen as in the design.
+   */
+  @media (min-width: 48rem) and (min-height: 46rem) {
+    .page {
+      grid-template-areas: 'stack';
+      gap: 0;
+      height: 100svh;
+    }
+
+    .page > :global(*) {
+      grid-area: stack;
+    }
+
+    .page > :global(header) {
+      align-self: start;
+    }
+
+    .page > :global(footer) {
+      align-self: end;
+    }
+
+    .hero {
+      align-self: center;
+    }
+  }
+</style>

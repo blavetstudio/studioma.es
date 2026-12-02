@@ -1,0 +1,71 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/ma-logo.svg';
+import { SITE } from '../consts';
+---
+
+<header class="site-header">
+  <h1 class="logo">
+    <Image src={logo} alt={SITE.name} loading="eager" />
+  </h1>
+
+  <div class="intro">
+    <p class="intro__lead">
+      Approaching still and moving image as one language: two ways of looking that complete each
+      other, from first frame to last.
+    </p>
+    <p class="intro__sub">Building images with intention, restraint and a sense of place.</p>
+  </div>
+
+  <p class="availability">
+    MA.<br />
+    Working worldwide.<br />
+    Now accepting commissions for 2027.
+  </p>
+</header>
+
+<style>
+  .site-header {
+    /* Staggered indents from the design, relative to the page gutter. */
+    --indent-logo: 1.9375rem; /* 31px */
+    --indent-lead: 4.75rem; /* 76px */
+    --indent-sub: 9.3125rem; /* 149px */
+
+    display: grid;
+    justify-items: start;
+  }
+
+  .logo {
+    margin-inline-start: var(--indent-logo);
+    line-height: 0;
+  }
+
+  .intro {
+    max-width: 48rem;
+    margin-block-start: 0.6875rem; /* 159 - 148.7 ≈ 11px */
+  }
+
+  .intro__lead {
+    margin-inline-start: var(--indent-lead);
+  }
+
+  .intro__sub {
+    margin-inline-start: var(--indent-sub);
+  }
+
+  .availability {
+    margin-block-start: 1.375rem; /* 22px */
+  }
+
+  @media (max-width: 47.99rem) {
+    .site-header {
+      --indent-logo: 0;
+      --indent-lead: 0;
+      --indent-sub: 2rem;
+    }
+
+    .intro__sub {
+      margin-block-start: 0.75rem;
+    }
+  }
+</style>
